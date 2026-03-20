@@ -1,0 +1,48 @@
+ascad_f:
+  name: ASCAD-F
+  target: ATMega8515
+  total_traces: 60000
+  samples_per_trace: 700
+  countermeasure: Boolean masking
+  profiling_traces: 45000
+  validation_traces: 5000
+  attack_traces: 10000
+  target_byte: 2
+  file: ASCAD.h5
+
+ascad_v:
+  name: ASCAD-V
+  target: ATMega8515
+  total_traces: 300000
+  samples_per_trace: 700
+  countermeasure: Boolean masking + desync
+  profiling_traces: 250000
+  validation_traces: 25000
+  attack_traces: 25000
+  target_byte: 2
+  variable_key: true
+  file: ASCAD_variable.h5
+
+ascad_v2:
+  name: ASCAD-V2
+  target: STM32F303
+  total_traces: 800000
+  samples_per_trace: 1400
+  countermeasure: Affine masking
+  profiling_traces: 450000
+  validation_traces: 50000
+  attack_traces: 10000
+  target_byte: 0
+  file: ASCAD_v2.h5
+
+dpav4:
+  name: DPA-v4
+  target: AES
+  total_traces: 100000
+  samples_per_trace: 3000
+  countermeasure: Masking
+  profiling_traces: 80000
+  validation_traces: 10000
+  attack_traces: 10000
+  target_byte: 0
+  file: dpav4.h5

@@ -1,0 +1,96 @@
+mlp5:
+  id: A1
+  name: MLP-5
+  family: Baseline
+  hidden_units: 200
+  num_layers: 5
+  dropout: 0.3
+
+vgg_cnn:
+  id: A2
+  name: VGG-CNN
+  family: CNN
+  filters: [64, 128, 256, 512, 512]
+  kernel_size: 11
+  pool_size: 2
+  fc_units: 4096
+  dropout: 0.5
+
+zaid_cnn:
+  id: A3
+  name: Zaid-CNN
+  family: CNN
+  filters: [4, 8, 16]
+  kernel_sizes: [1, 25, 3]
+  pool_sizes: [2, 4, 4]
+  fc_units: [15, 10, 10]
+
+resnet18:
+  id: A4
+  name: ResNet-18
+  family: CNN
+  init_filters: 64
+  blocks_per_stage: [2, 2, 2, 2]
+  filters_per_stage: [64, 128, 256, 512]
+
+inception_sca:
+  id: A5
+  name: InceptionNet-SCA
+  family: CNN
+  inception_filters: [32, 64, 128]
+  pool_size: 2
+  fc_units: 256
+  dropout: 0.5
+
+se_cnn:
+  id: A6
+  name: SE-CNN
+  family: Attention
+  filters: [32, 64, 128]
+  kernel_size: 11
+  pool_size: 2
+  se_reduction: 16
+  fc_units: 256
+  dropout: 0.5
+
+cbam_cnn:
+  id: A7
+  name: CBAM-CNN
+  family: Attention
+  filters: [32, 64, 128]
+  kernel_size: 11
+  pool_size: 2
+  fc_units: 256
+  dropout: 0.5
+
+lstm_sca:
+  id: A8
+  name: LSTM-SCA
+  family: RNN
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.3
+  fc_units: 256
+
+transformer_enc:
+  id: A9
+  name: Transformer-Encoder
+  family: Transformer
+  d_model: 64
+  nhead: 4
+  num_layers: 4
+  dim_feedforward: 256
+  dropout: 0.3
+  fc_units: 128
+
+cnn_transformer:
+  id: A10
+  name: CNN-Transformer
+  family: Hybrid
+  cnn_filters: [32, 64]
+  kernel_size: 11
+  pool_size: 2
+  d_model: 64
+  nhead: 4
+  num_transformer_layers: 2
+  fc_units: 128

@@ -1,0 +1,32 @@
+optimizer:
+  name: Adam
+  lr: 1.0e-4
+  betas: [0.9, 0.999]
+  weight_decay: 0.0
+
+scheduler:
+  name: ReduceLROnPlateau
+  factor: 0.5
+  patience: 10
+  min_lr: 1.0e-7
+
+training:
+  batch_size: 256
+  max_epochs: 200
+  early_stopping_patience: 30
+  monitor: val_loss
+
+loss:
+  name: CrossEntropyLoss
+  label_smoothing: 0.1
+
+seeds: [42, 123, 456, 789, 1024]
+
+leakage_models:
+  - identity
+  - hamming_weight
+
+desync_levels: [0, 50, 100]
+
+num_attack_experiments: 100
+max_attack_traces: 1000
